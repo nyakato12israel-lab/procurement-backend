@@ -1,0 +1,24 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+app = FastAPI(title="Procurement Dashboard API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
+
+@app.get("/")
+def root():
+    return {"status": "ok"}
+
+@app.get("/dashboard/kpis")
+def get_kpis():
+    return {
+        "total_spend": 12400000000,
+        "cycle_time": 18,
+        "compliance": 92,
+        "active_rfqs": 14
+    }
